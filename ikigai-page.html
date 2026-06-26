@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lauren's Ikigai</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161922; --ink:#e8ebf2; --muted:#9aa3b5;
+    --love:#ff6b9d; --good:#5ec6ff; --world:#7be0a5; --paid:#ffcf6b;
+    --accent:#8b7bff; --line:#262b38;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+  }
+  .page{max-width:820px; margin:0 auto; padding:48px 40px 120px; position:relative; z-index:1}
+
+  .hero{text-align:center; padding:40px 0 56px; animation:rise .9s ease both}
+  .hero .eyebrow{letter-spacing:.42em; font-size:12px; color:var(--muted); text-transform:uppercase; margin-bottom:18px}
+  .hero h1{font-size:38px; font-weight:800; letter-spacing:-.5px; background:linear-gradient(110deg,var(--love),var(--good),var(--world),var(--paid)); -webkit-background-clip:text; background-clip:text; color:transparent; background-size:300% auto; animation:shimmer 8s linear infinite}
+  .hero .date{margin-top:14px; color:var(--muted); font-size:13px}
+
+  .sentence{
+    font-size:24px; line-height:1.55; font-style:italic; text-align:center;
+    max-width:680px; margin:0 auto 56px; color:#f2f4fa; position:relative;
+  }
+  .sentence::before,.sentence::after{content:'"'; color:var(--accent); font-size:42px; vertical-align:-14px; opacity:.55}
+
+  section{
+    margin-bottom:42px; padding:30px 34px; background:var(--panel);
+    border:1px solid var(--line); border-radius:18px;
+    opacity:0; transform:translateY(28px) scale(.98);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  section.in{opacity:1; transform:none}
+  section h2{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; display:flex; align-items:center; gap:10px}
+  section h2 .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 14px var(--accent); animation:pulse 2.4s ease-in-out infinite}
+  section h3{font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-.3px}
+  section p{color:#d4d9e6; line-height:1.75; margin-bottom:12px; font-size:15.5px}
+  section p.small{color:var(--muted); font-size:14px}
+
+  .circles{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .circle{padding:18px 20px; border-radius:14px; border:1px solid var(--line); background:#12151d}
+  .circle h4{font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
+  .circle.love h4{color:var(--love)} .circle.good h4{color:var(--good)}
+  .circle.world h4{color:var(--world)} .circle.paid h4{color:var(--paid)}
+  .circle ul{list-style:none; display:flex; flex-direction:column; gap:9px}
+  .circle li{font-size:13.5px; line-height:1.5; color:#c7cdda; padding-left:16px; position:relative}
+  .circle li::before{content:''; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; opacity:.6}
+  .circle.love li::before{background:var(--love)}
+  .circle.good li::before{background:var(--good)}
+  .circle.world li::before{background:var(--world)}
+  .circle.paid li::before{background:var(--paid)}
+
+  .chip{display:inline-block; padding:4px 12px; border-radius:999px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; font-weight:600}
+  .chip.op{background:rgba(123,224,165,.14); color:var(--world); border:1px solid rgba(123,224,165,.3)}
+  .chip.gap{background:rgba(255,107,157,.14); color:var(--love); border:1px solid rgba(255,107,157,.3)}
+
+  .list{list-style:none; display:flex; flex-direction:column; gap:11px; margin-top:6px}
+  .list li{padding-left:26px; position:relative; line-height:1.65; font-size:15px; color:#d4d9e6}
+  .list li::before{content:'\2192'; position:absolute; left:0; color:var(--accent); font-weight:700}
+
+  .quote{font-size:18px; font-style:italic; line-height:1.6; color:#f0f2f8; padding:14px 0; border-left:3px solid var(--accent); padding-left:20px; margin-bottom:14px}
+  .mantra{font-size:18px; font-weight:600; line-height:1.8; text-align:center; color:#eef0f7}
+  .tag{font-size:11px; padding:3px 9px; border-radius:6px; background:#1d2230; color:var(--muted); margin-right:6px}
+
+  @keyframes rise{from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:none}}
+  @keyframes shimmer{to{background-position:300% center}}
+  @keyframes pulse{0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(1.5); opacity:.5}}
+  @keyframes floatGlow{0%,100%{opacity:.3} 50%{opacity:.7}}
+
+  .orb{position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; animation:floatGlow 7s ease-in-out infinite}
+  .orb.a{width:300px; height:300px; background:var(--love); top:-60px; left:8%; opacity:.12}
+  .orb.b{width:340px; height:340px; background:var(--good); bottom:-90px; right:6%; opacity:.1; animation-delay:2s}
+  .orb.c{width:260px; height:260px; background:var(--world); top:40%; left:-60px; opacity:.08; animation-delay:4s}
+
+  @media (max-width:640px){ .page{padding:30px 20px} .circles{grid-template-columns:1fr} .hero h1{font-size:30px} }
+</style>
+</head>
+<body>
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="orb c"></div>
+<div class="page">
+
+    <div class="hero">
+      <div class="eyebrow">The Ikigai Discovery</div>
+      <h1>Lauren · The Floor Manager</h1>
+      <div class="date">June 12, 2026</div>
+    </div>
+
+    <div class="sentence">I create clarity through data — building the systems behind growing businesses so owners can trust their numbers. I find what's broken, build the fix, teach the people who run it, and step back to watch it run.</div>
+
+    <section>
+      <h2><span class="dot"></span>The Letter</h2>
+      <p>Lauren, the through-line in your sixteen answers is operational presence. At nine years old you were already the registrar, the greeter, the packet-builder for your mom's Jazzercise class — because being inside that room, running the parts that made it work, was where you felt most alive. At Squatch you built the accounting AND worked the counter. You are, at your core, the person who builds the machine and then stands in the room while it runs.</p>
+      <p>Every time I asked what you LOVE, you described a system AND a room full of people. Every time I asked what you're GOOD AT, you described diagnosing a gap, building the fix, training someone, then stepping back to watch it run. That step-back moment is your reward circuit. And three separate times, unprompted, you returned to the same image: retirees with no one checking on them, and younger people who could use a mentor. That's not a side idea — it's your Mission circle showing up uninvited.</p>
+      <p class="small">The question to sit with: what if your small circle was never about not having enough to offer — but about never having built a front door for people to find you through?</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Archetype</h2>
+      <h3>The Floor Manager</h3>
+      <p class="small">Builds the back-office machine, then walks onto the floor to make sure it's actually working for the people in the room.</p>
+      <p><strong style="color:var(--world)">Superpower:</strong> Seeing the entire flow — messy outside system, through process, to the clean number a person needs — and fixing both the machine and the humans operating it.</p>
+      <p><strong style="color:var(--love)">Kryptonite:</strong> Staying behind the desk so long that "I'm not visible enough" becomes permanent instead of temporary.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>The Four Circles</h2>
+      <div class="circles">
+        <div class="circle love"><h4>Love</h4><ul>
+          <li>Registrar/greeter at mom's Jazzercise from age 9</li>
+          <li>Time disappears at the gym & the Squatch counter</li>
+          <li>Travel, family, retiree-mentorship nonprofit</li>
+          <li>Building Squatch from bare walls to community</li>
+        </ul></div>
+        <div class="circle good"><h4>Good At</h4><ul>
+          <li>Diagnose gap → build system → train → step back</li>
+          <li>Loyal, patient, smart, fast learner, good energy</li>
+          <li>Translates messy data into plain answers</li>
+          <li>Sees whole flow, trains people inside systems</li>
+        </ul></div>
+        <div class="circle world"><h4>World Needs</h4><ul>
+          <li>People who won't check work or rethink "how we've always done it"</li>
+          <li>Isolated retirees with no one checking on them</li>
+          <li>Small biz: stretched bookkeeper, outgrown system</li>
+          <li>AI brought into accounting safely</li>
+        </ul></div>
+        <div class="circle paid"><h4>Paid For</h4><ul>
+          <li>Wants online/digital, undercuts with "I don't know enough"</li>
+          <li>Employee of family business (one income)</li>
+          <li>Jewelry Shopify shop already live</li>
+          <li>Has never set her own price point</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Your Niche</h2>
+      <span class="chip op">Near-miss · positioning done, offer not yet</span>
+      <ul class="list">
+        <li><strong>Who:</strong> Founder-operators of $1M–$10M businesses with a good-but-stretched bookkeeper and systems that haven't grown with the company.</li>
+        <li><strong>Problem:</strong> They can't trust their numbers, can't see leaks, don't know if the books survive the next stage of growth.</li>
+        <li><strong>Differentiator:</strong> 20+ years redesigning the system AND training the team to run it — not just diagnosing.</li>
+      </ul>
+      <p class="quote" style="margin-top:16px">I come in after the bookkeeper, before the CFO — I rebuild the system so your numbers finally tell the truth.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>The One Thing · Next 90 Days</h2>
+      <p>Turn Level Up Success's existing positioning into ONE visible offer — a paid "Books Health Check" for founder-operators — and put it in front of real people.</p>
+      <ul class="list">
+        <li><strong>Today:</strong> Write down a price for the Books Health Check. Pick a number. Break the "never set my own price" pattern.</li>
+        <li><strong>This week:</strong> Post one LinkedIn piece on the stretched-bookkeeper problem, using the test phrase as the hook.</li>
+        <li><strong>This month:</strong> Run the Health Check for ONE real business. Document before/after. First case study.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Three Monetization Paths</h2>
+      <p><strong style="color:var(--good)">1 · Books Health Check (highest probability)</strong><br><span class="tag">$2k–$5k / engagement</span> Fixed-scope diagnostic + report + training session.</p>
+      <p style="margin-top:14px"><strong style="color:var(--good)">2 · Fractional Systems Partner (highest ceiling)</strong><br><span class="tag">$1.5k–$3k / mo per client</span> Convert audits into retainers as clients scale.</p>
+      <p style="margin-top:14px"><strong style="color:var(--world)">3 · Retiree-Mentor Project (most aligned)</strong><br>Build the smallest real version of the mentorship idea — one session at one senior center. Proof it's real, not someday.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Energy Map</h2>
+      <div class="circles">
+        <div class="circle world"><h4>Feeds You</h4><ul>
+          <li>Being present, helping someone in real time</li>
+          <li>The "step back and watch it run" moment</li>
+          <li>Routine & discipline — gym, dance, structure</li>
+        </ul></div>
+        <div class="circle love"><h4>Drains You</h4><ul>
+          <li>Purely back-office, invisible, no front door</li>
+          <li>Being lumped in as "just a bean counter"</li>
+          <li>Overthinking & rigid-mindset loops</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Horizons</h2>
+      <p><strong style="color:var(--accent)">12 months:</strong> Gym at 6am, reviewing your second Health Check client of the month. Two income streams. One Saturday a month at a senior center — small, unpolished, real.</p>
+      <p><strong style="color:var(--accent)">5 years:</strong> A small, capped fractional practice of owners who trust their numbers. And the mentorship idea grown into a real structure — built by someone who, at 9, already set up the room so people could gather.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Pull Quotes · Yours</h2>
+      <p class="quote">I figure it out. I am smart and I figure it out.</p>
+      <p class="quote">I'm not visible enough. I don't help enough.</p>
+      <p class="quote">There also comes a time when you have to also be able to let it go.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Daily Mantra</h2>
+      <p class="mantra">I build the system. I train the room. I step back and watch it run.<br>Take one step. Trust your numbers.<br>I am visible. I have already figured it out.</p>
+    </section>
+
+    <section>
+      <h2><span class="dot"></span>Build These AI Employees First</h2>
+      <ul class="list">
+        <li><strong>AI Marketing Executive</strong> — builds the front door you don't have yet. 14-day content plan from your Voice DNA.</li>
+        <li><strong>AI Operations Executive</strong> — drafts your Books Health Check templates & SOPs.</li>
+        <li><strong>AI Finance Executive</strong> — first cashflow brief that's fully yours.</li>
+      </ul>
+    </section>
+  
+</div>
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.12});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

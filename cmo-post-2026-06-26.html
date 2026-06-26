@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMO Daily Post · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;}
+  .t-grn{background:#e7f6ee;color:var(--good);} .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+
+  /* LinkedIn post mock */
+  .lipost{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:22px 24px;margin-bottom:14px;}
+  .lihead{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .av{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;}
+  .lihead .nm{font-weight:700;font-size:15px;color:var(--ink);}
+  .lihead .mt{font-size:12px;color:var(--gray-text);}
+  .post{font-size:15px;line-height:1.7;white-space:pre-line;color:var(--ink);}
+  .post-divider{height:1px;background:var(--gray-light);margin:16px 0;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .chip{font-size:12px;font-weight:600;background:var(--gray-light);color:var(--gray-text);padding:5px 11px;border-radius:var(--pill);}
+  .score-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
+  .score{display:inline-flex;align-items:center;gap:6px;background:#e7f6ee;color:var(--good);font-weight:700;font-size:13px;padding:6px 13px;border-radius:var(--pill);}
+
+  /* diagnostic */
+  .diag{background:var(--gray-light);border-radius:var(--r-md);padding:16px 18px;margin-bottom:14px;}
+  .diag-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(0,0,0,.06);}
+  .diag-row:last-child{border-bottom:none;}
+  .diag-label{font-weight:600;}
+  .diag-score{font-weight:800;color:var(--good);}
+  .diag-total{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;font-size:15px;font-weight:800;}
+  .draft-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);background:#fdf1de;padding:3px 10px;border-radius:var(--pill);display:inline-block;margin-bottom:14px;}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">CMO · Daily post</div>
+      <h1>Today's post, in your voice</h1>
+      <div class="d">Pillar: Accounting Systems · Variation A (Framework) · scored 4/4 · draft for your approval</div>
+    </div>
+
+    <!-- DRAFT NOTICE -->
+    <span class="draft-label">Draft only — review before publishing. This post is never sent automatically.</span>
+
+    <!-- LINKEDIN POST MOCK -->
+    <div class="lipost">
+      <div class="lihead">
+        <div class="av">LT</div>
+        <div>
+          <div class="nm">Lauren Tesar · 1st</div>
+          <div class="mt">Accounting Systems Rebuilder · Level Up Success · now</div>
+        </div>
+      </div>
+      <div class="post">Owners always ask who to hire. That's the wrong first question.
+(Save this + Repost if useful ♻️)
+
+When your accounting department needs to scale, the instinct is to bring in more people. Post a job, hire someone experienced, let them sort it out.
+
+Adding a person to a broken system doubles the chaos, not the output.
+
+Here's what to do before you post that job listing:
+
+1. Map your current close. Write down every step from transaction to financial report. Who does what, and when. If you can't do this in 30 minutes, that's your first problem.
+
+2. Find where it slows down. It's almost always one process or one GL category that nobody owns clearly. One person becomes the single point of failure for the whole department.
+
+3. Ask your team what they're waiting on. The bottleneck is rarely where the owner thinks it is. The people doing the daily work know. Ask them.
+
+4. Check your chart of accounts. If it grew organically over five years without a rebuild, it's probably hiding where your money actually goes.
+
+5. Define what "done" looks like. How many days after month-end should your books be closed? What does a clean close actually include? If nobody can answer that, a new hire adds noise.
+
+Once you know where the system breaks, you'll know what you actually need.
+
+Sometimes it's a hire. Sometimes it's a process change. Usually it's both, in that order.
+
+P.S. Not sure where your department breaks down? That's the first thing I'd want to look at with you.</div>
+      <div class="post-divider"></div>
+      <div class="chips">
+        <span class="chip">1,487 chars</span>
+        <span class="chip">Hook: Curiosity Gap</span>
+        <span class="chip">Variation A</span>
+        <span class="chip">No em dashes</span>
+        <span class="chip">Educating</span>
+      </div>
+    </div>
+
+    <!-- HOOKS -->
+    <div class="sec">Hook options</div>
+    <div class="card" style="border-left-color:#E4E3E0;">
+      <h4>5 hooks · all under 12 words</h4>
+      <div class="row">Your accounting close takes 18 days. It should take 5.<span class="tagi t-grey">result lead</span></div>
+      <div class="row">I've walked into a lot of "scaling" accounting teams. Most weren't ready.<span class="tagi t-grey">confession</span></div>
+      <div class="row">Hiring another accountant before fixing your process costs more, not less.<span class="tagi t-grey">contrarian</span></div>
+      <div class="row">Owners always ask who to hire. That's the wrong first question.<span class="tagi t-grn">chosen</span></div>
+      <div class="row">Your accounting department doesn't need more people. It needs a map.<span class="tagi t-grey">pattern interrupt</span></div>
+    </div>
+
+    <!-- PUBLISH CHECK + DIAGNOSTIC -->
+    <div class="grid2">
+      <div class="card" style="border-left-color:#E4E3E0;">
+        <h4>Publish check</h4>
+        <div class="row">Stops the scroll<span class="tagi t-grn">✓</span></div>
+        <div class="row">No em dashes<span class="tagi t-grn">✓</span></div>
+        <div class="row">No AI pattern violations<span class="tagi t-grn">✓</span></div>
+        <div class="row">Single CTA only<span class="tagi t-grn">✓</span></div>
+        <div class="row">P.S. present<span class="tagi t-grn">✓</span></div>
+        <div class="row">1,300-1,500 chars<span class="tagi t-grn">✓ 1,487</span></div>
+      </div>
+      <div class="card" style="border-left-color:#E4E3E0;">
+        <h4>Invisibility Diagnostic</h4>
+        <div class="diag">
+          <div class="diag-row"><span class="diag-label">Voice</span><span class="diag-score">1 / 1</span></div>
+          <div class="diag-row"><span class="diag-label">POV</span><span class="diag-score">1 / 1</span></div>
+          <div class="diag-row"><span class="diag-label">Specificity</span><span class="diag-score">1 / 1</span></div>
+          <div class="diag-row"><span class="diag-label">Asking</span><span class="diag-score">1 / 1</span></div>
+          <div class="diag-total"><span>Total</span><span style="color:var(--good)">4 / 4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PINNED COMMENTS -->
+    <div class="sec">Pinned comment options · pick one to deploy after publishing</div>
+    <div class="card" style="border-left-color:#E4E3E0;">
+      <h4>Option 1 · Extend</h4>
+      <div style="font-size:14px;line-height:1.7;color:var(--ink);">One thing I'd add: the chart of accounts is usually where I spend the most time in the first week of any engagement. It looks like a filing system. It's actually the map of how a business thinks about its own money. If it was built by someone who just needed it to work, it probably hasn't been touched since. That's where the gaps are.</div>
+    </div>
+    <div class="card" style="border-left-color:#E4E3E0;">
+      <h4>Option 2 · Humanise</h4>
+      <div style="font-size:14px;line-height:1.7;color:var(--ink);">I asked a business owner last year to walk me through their close process. They described four steps. When I sat with the bookkeeper, there were 23. Neither of them was wrong. They just had no shared picture of what the department was actually doing. That gap is more common than most owners expect.</div>
+    </div>
+    <div class="card" style="border-left-color:#E4E3E0;">
+      <h4>Option 3 · CTA amplifier</h4>
+      <div style="font-size:14px;line-height:1.7;color:var(--ink);">If the P.S. landed for you: I do a one-hour working session where we map the close, find the bottleneck, and identify whether you have a people problem or a process problem. Most owners come in thinking it's one and leave knowing it's the other. DM me if you want to set that up.</div>
+    </div>
+
+    <div class="note">Post is ready for your review. <b>Read it once out loud before you publish.</b> If a line sounds like it came from a deck, cut it. The P.S. is doing the heaviest lifting — make sure it still feels like you before it goes live.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.lipost,.card,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>

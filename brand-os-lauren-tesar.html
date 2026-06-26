@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lauren Tesar — Brand OS · Purely Personal</title>
+<!-- Colors from client hex codes (Q18): Azure palette. Primary = #457390 -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:        #457390;   /* Azure — signature */
+    --primary-dark:   #3B627A;   /* 15% darker */
+    --primary-light:  #8AB8CE;   /* Light Azure (brand color) */
+    --primary-rgb:    69, 115, 144;
+    --azure-gray:     #618087;
+    --azure-deep:     #223D4C;
+    --azure-blue:     #324B96;
+
+    --bg-page:        #0A0F12;
+    --bg-card:        #11171B;
+    --bg-card-2:      #181F24;
+    --bg-card-3:      #1F272D;
+    --border:         rgba(255,255,255,0.07);
+    --border-bright:  rgba(255,255,255,0.13);
+
+    --text-primary:   #FFFFFF;
+    --text-secondary: rgba(255,255,255,0.60);
+    --text-muted:     rgba(255,255,255,0.30);
+
+    --r-sm: 8px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-pill: 9999px;
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 40px rgba(var(--primary-rgb),0.25);
+    --shadow-primary: 0 8px 32px rgba(var(--primary-rgb),0.35);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Poppins', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-card); }
+  ::-webkit-scrollbar-thumb { background: rgba(var(--primary-rgb),0.5); border-radius: 3px; }
+  ::selection { background: rgba(var(--primary-rgb),0.35); }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 78vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: radial-gradient(ellipse 70% 55% at 50% 30%, rgba(var(--primary-rgb),0.18) 0%, transparent 70%);
+  }
+  .cover__inner { max-width: 720px; }
+  .cover__brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--primary-light); margin-bottom: 34px;
+  }
+  .cover__brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 16px rgba(var(--primary-rgb),0.8); }
+  .cover__name {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 9vw, 88px); font-weight: 900;
+    letter-spacing: -0.03em; line-height: 1; margin-bottom: 18px;
+  }
+  .cover__subtitle { font-size: clamp(17px,2.4vw,22px); color: var(--text-secondary); font-weight: 300; letter-spacing: 0.02em; margin-bottom: 10px; }
+  .cover__biz { font-family: var(--font-mono); font-size: 13px; color: var(--primary-light); letter-spacing: 0.1em; margin-bottom: 8px; }
+  .cover__date { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 40px; }
+  .cover__pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .pill {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--primary-light);
+    background: rgba(var(--primary-rgb),0.10);
+    border: 1px solid rgba(var(--primary-rgb),0.3);
+    padding: 7px 16px; border-radius: var(--r-pill);
+  }
+
+  /* ── TABS ── */
+  .tabs { position: sticky; top: 0; z-index: 50; background: rgba(10,15,18,0.9); backdrop-filter: blur(14px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tabs__inner { max-width: 1000px; margin: 0 auto; display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; }
+  .tab {
+    font-family: var(--font-body); font-size: 14px; font-weight: 600;
+    color: var(--text-muted); background: transparent; border: none;
+    padding: 18px 18px 16px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
+  }
+  .tab:hover { color: var(--text-secondary); }
+  .tab--active { color: var(--primary-light); border-bottom-color: var(--primary); }
+
+  /* ── PANELS ── */
+  .tab-panel { padding: 56px 0 40px; animation: fade 0.4s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel-head { margin-bottom: 40px; }
+  .panel-label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 10px; }
+  .panel-title { font-family: var(--font-display); font-size: clamp(32px,5vw,44px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-light); margin: 44px 0 16px; }
+  .section-label:first-of-type { margin-top: 0; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 26px 30px; margin-bottom: 16px;
+  }
+  .card--accent { border-left: 3px solid var(--primary); }
+  .card__label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 10px; }
+  .card__title { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .card__body { font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
+  .card__body strong { color: var(--text-primary); font-weight: 600; }
+  .card__body + .card__body { margin-top: 12px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 16px; }
+  th, td { text-align: left; padding: 14px 20px; font-size: 14px; line-height: 1.6; vertical-align: top; }
+  th { background: var(--bg-card-2); color: var(--primary-light); font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; width: 32%; }
+  td { color: var(--text-secondary); border-top: 1px solid var(--border); }
+  tr:first-child td { border-top: none; }
+
+  .banner {
+    background: linear-gradient(135deg, rgba(var(--primary-rgb),0.16), rgba(50,75,150,0.1));
+    border: 1px solid rgba(var(--primary-rgb),0.3);
+    border-radius: var(--r-xl); padding: 32px 36px; margin-bottom: 24px;
+    position: relative;
+  }
+  .banner__label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 14px; }
+  .banner__text { font-family: var(--font-display); font-size: clamp(20px,3vw,27px); font-weight: 700; line-height: 1.35; }
+
+  .focus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+  @media (max-width: 720px) { .focus-grid { grid-template-columns: 1fr; } }
+  .focus-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 26px; }
+  .focus-cell__k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 8px; }
+  .focus-cell__v { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+
+  .step { display: flex; gap: 18px; margin-bottom: 14px; align-items: flex-start; }
+  .step__num {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(var(--primary-rgb),0.12); border: 1px solid rgba(var(--primary-rgb),0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; font-size: 17px; color: var(--primary-light);
+  }
+  .step__body { padding-top: 4px; }
+  .step__title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--text-primary); }
+  .step__text { font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+
+  .hooks { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .hook { display: flex; gap: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px 18px; align-items: flex-start; }
+  .hook__num { font-family: var(--font-mono); font-size: 12px; color: var(--primary); flex: none; padding-top: 2px; min-width: 22px; }
+  .hook__text { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+  .story-step { margin-bottom: 18px; padding-left: 20px; border-left: 2px solid rgba(var(--primary-rgb),0.3); }
+  .story-step__k { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 8px; }
+  .story-step__v { font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+  .swatch { width: 120px; }
+  .swatch__chip { height: 80px; border-radius: var(--r-md); border: 1px solid var(--border-bright); margin-bottom: 8px; }
+  .swatch__name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .swatch__hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+  .needs { color: var(--primary-light); font-style: italic; opacity: 0.85; }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .twocol { grid-template-columns: 1fr; } }
+  .list-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px 28px; }
+  .list-card h4 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 14px; font-weight: 700; }
+  .list-card ol, .list-card ul { margin-left: 18px; }
+  .list-card li { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 8px; }
+
+  .tagword { display: inline-block; font-family: var(--font-display); font-size: 17px; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: var(--r-md); padding: 12px 20px; margin: 0 8px 10px 0; }
+  .tagword--rec { border-color: var(--primary); background: rgba(var(--primary-rgb),0.1); color: var(--primary-light); }
+
+  footer { padding: 36px 24px; border-top: 1px solid var(--border); margin-top: 70px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer__brand { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--primary-light); }
+  .footer__by { font-size: 13px; color: var(--text-muted); margin-left: 10px; }
+  .footer__meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover__inner">
+    <div class="cover__brand"><span class="cover__brand-dot"></span> Business Authority Foundation · Purely Personal</div>
+    <h1 class="cover__name">Lauren Tesar</h1>
+    <p class="cover__subtitle">Complete Brand Strategy</p>
+    <p class="cover__biz">LEVEL UP SUCCESS</p>
+    <p class="cover__date">June 15, 2026</p>
+    <div class="cover__pills">
+      <span class="pill">ICP</span>
+      <span class="pill">Messaging</span>
+      <span class="pill">Rule of 1</span>
+      <span class="pill">Positioning</span>
+      <span class="pill">Business Inbox</span>
+    </div>
+  </div>
+</section>
+
+<!-- TABS -->
+<nav class="tabs">
+  <div class="tabs__inner">
+    <button class="tab tab--active" data-tab="icp">ICP</button>
+    <button class="tab" data-tab="messaging">Messaging</button>
+    <button class="tab" data-tab="rule1">Rule of 1</button>
+    <button class="tab" data-tab="positioning">Positioning</button>
+    <button class="tab" data-tab="inbox">Business Inbox</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════ TAB 1: ICP ══════ -->
+<section id="icp" class="tab-panel">
+  <div class="panel-head">
+    <div class="panel-label">Document 01</div>
+    <h2 class="panel-title">Ideal Customer Profile</h2>
+  </div>
+
+  <div class="section-label">Business Snapshot</div>
+  <table class="reveal">
+    <tr><th>Name</th><td>Lauren Tesar</td></tr>
+    <tr><th>Role / Title</th><td>Accounting and operations rebuild specialist for small-to-mid businesses</td></tr>
+    <tr><th>Industry / Niche</th><td>Small-business accounting and operations — reviewing systems, processes, and data to streamline reporting and workflows</td></tr>
+    <tr><th>Who They Serve</th><td>Bookkeepers, accountants, owners, and operations staff inside $1M–$10M companies who know they need to change and don't know where to start</td></tr>
+    <tr><th>Core Offer</th><td>A guided rebuild of the accounting function: map the data flows, find the flaws in the ERP and process, prioritize against budget and capital, then implement hands-on alongside the team</td></tr>
+    <tr><th>Mission</th><td>To rebuild the accounting function inside small businesses so owners get faster, trustworthy numbers and teams own systems they can run without her</td></tr>
+    <tr><th>Primary Outcome</th><td>Work that is quicker, more efficient, and communicates better — and an owner who gets information faster and trusts the output</td></tr>
+  </table>
+
+  <div class="section-label">Ideal Client Profile</div>
+  <table class="reveal">
+    <tr><th>Who They Are</th><td>The bookkeeper or accountant inside a small business, and the owner above them, who recognize the systems are broken but don't know how to fix them</td></tr>
+    <tr><th>Business Stage</th><td>Growing small-to-mid business, roughly $1M–$10M in revenue</td></tr>
+    <tr><th>Decision Maker</th><td>Owner recognizes the need; bookkeeper lives in the daily pain but isn't positioned to drive the change</td></tr>
+    <tr><th>Geography</th><td><span class="needs">Not specified in answers</span></td></tr>
+    <tr><th>Budget Range</th><td>Tight budgets — limited capital to put against process change</td></tr>
+    <tr><th>Where They Hang Out</th><td><span class="needs">Not yet defined — no consulting channel established</span></td></tr>
+  </table>
+
+  <div class="section-label">The Core Problem They Want Solved</div>
+  <div class="grid-3 reveal">
+    <div class="card card--accent"><div class="card__label">Problem 1</div><div class="card__body">The systems and processes creating the financials are broken or undocumented, but nobody looks under the hood. The devil is in the details — and the details are where the numbers come from.</div></div>
+    <div class="card card--accent"><div class="card__label">Problem 2</div><div class="card__body">The CPA firm they rely on stays big-picture and never examines the systems and processes behind the numbers it hands back.</div></div>
+    <div class="card card--accent"><div class="card__label">Problem 3</div><div class="card__body">Long-tenured staff have done it the same way for years and aren't sure how to change. A lot of it is mindset — "it's something we've always done."</div></div>
+  </div>
+  <div class="card reveal"><div class="card__label">Why they haven't solved it yet</div><div class="card__body">Small businesses run on tight budgets. The people in place have done it one way for a long time and don't know what "right" looks like. The owner recognizes the change needs to happen but the bookkeeper isn't positioned to make it happen — so they default to the CPA firm, which operates too high to ever touch the detail.</div></div>
+
+  <div class="section-label">What They Want Instead</div>
+  <div class="grid-3 reveal">
+    <div class="card"><div class="card__label">Tangible</div><div class="card__body">Quicker, more efficient work; financials the owner receives sooner; cleaner communication; a better work product.</div></div>
+    <div class="card"><div class="card__label">Emotional</div><div class="card__body">Relief and satisfaction — the team accomplished something hard, and the owner has confidence in the numbers.</div></div>
+    <div class="card"><div class="card__label">Identity</div><div class="card__body">Someone who understands the process, has direction, can predict their day — and owns the system.</div></div>
+  </div>
+
+  <div class="section-label">What Frustrates Them About Other Options</div>
+  <table class="reveal">
+    <tr><th>Frustration</th><th style="width:50%">Why It Matters</th></tr>
+    <tr><td>The CPA firm stays high-level and never examines the systems creating the numbers</td><td>The actual problem lives in the GL buckets, the workflows, and the ERP — exactly where the CPA doesn't go</td></tr>
+    <tr><td>"We've always done it this way" is treated as a reason, not a problem</td><td>Mindset and habit keep broken processes alive long after they should have been replaced</td></tr>
+    <tr><td>Quick fixes don't hold</td><td>A patch that ignores budget, people, and ERP reality falls apart; the change has to fit the whole company</td></tr>
+  </table>
+
+  <div class="section-label">Behavioral & Decision Insights</div>
+  <table class="reveal">
+    <tr><th>Buying Triggers</th><td>The owner finally admits the change is needed, but the internal team can't drive it alone</td></tr>
+    <tr><th>Emotional Drivers</th><td>Desire for trustworthy numbers and a calmer, more predictable day; fear of being stuck with broken processes</td></tr>
+    <tr><th>Common Objections</th><td>Tight budget; resistance to change; "this is how we've always done it"; bruised ego when long-held methods are corrected</td></tr>
+    <tr><th>Decision Speed</th><td><span class="needs">Not described — no consulting sales-cycle data yet</span></td></tr>
+    <tr><th>Trust Factors</th><td>Being guided rather than told; seeing early wins; a holistic view of budget, people, and ERP before any change is proposed</td></tr>
+  </table>
+
+  <div class="section-label">ICP Persona Summary</div>
+  <div class="banner reveal">
+    <div class="banner__text">She is the bookkeeper who has kept the books running the only way she was ever shown. The reports go out, so nothing looks broken — but the processes underneath are held together by habit, and she half-knows it. What she quietly wants is to understand the process, have direction, predict her day, and hand the owner numbers she trusts. She needs someone who will go under the hood <em>with</em> her, not above her.</div>
+  </div>
+
+  <div class="section-label">Content Direction From ICP</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">Topics that resonate</div><div class="card__body">Why broken accounting processes survive for years; what a CPA firm does and doesn't do; the cost of "we've always done it this way"; how to rebuild a process so the team owns it.</div></div>
+    <div class="card"><div class="card__label">Tone that connects</div><div class="card__body">Seasoned, calm, structured, reassuring. Guidance, not correction. Speaks to people protective of how they've always worked.</div></div>
+    <div class="card"><div class="card__label">Proof they need</div><div class="card__body">Real before-and-after on a system or process; evidence that change holds after she leaves; small-business credibility, not enterprise jargon.</div></div>
+    <div class="card"><div class="card__label">What to avoid</div><div class="card__body">Anything that sounds like a quick fix, a teardown of the team, or big-picture CPA-speak that never reaches the detail.</div></div>
+  </div>
+</section>
+
+<!-- ══════ TAB 2: MESSAGING ══════ -->
+<section id="messaging" class="tab-panel" hidden>
+  <div class="panel-head">
+    <div class="panel-label">Document 02</div>
+    <h2 class="panel-title">Messaging House</h2>
+  </div>
+
+  <div class="section-label">Foundation</div>
+  <div class="card card--accent reveal"><div class="card__label">The Central Tension</div><div class="card__body">The financials come out on time, so the company assumes the accounting function works. Underneath, the systems and processes producing those numbers are broken, undocumented, and held together by "this is how we've always done it." The gap is between books that merely <strong>function</strong> and books that are fast, trustworthy, and <strong>owned</strong> by a team that understands them.</div></div>
+  <div class="card card--accent reveal"><div class="card__label">The Unique Messaging Angle</div><div class="card__body">Lauren goes under the hood — into the GL buckets, the workflows, and the ERP itself — where the CPA firm never goes. She doesn't tell the team what to do; she walks them through what happens each way until they see it for themselves. Then she hands the system back to them and leaves.</div></div>
+
+  <div class="section-label">Unique Value Proposition</div>
+  <div class="card reveal"><div class="card__label">Short · 10–15 words</div><div class="card__body" style="font-family:var(--font-display);font-size:19px;color:var(--text-primary);line-height:1.4">She rebuilds the accounting systems your CPA never looks at — and leaves your team running them.</div></div>
+  <div class="card reveal"><div class="card__label">Medium · 25–35 words</div><div class="card__body">For $1M–$10M businesses whose books "work" but shouldn't, Lauren goes under the hood of the ERP and the process, fixes what's creating slow or shaky numbers, and trains the team to own it without her.</div></div>
+  <div class="card reveal"><div class="card__label">Long · 50–75 words</div><div class="card__body">Most small businesses lean on a CPA firm that stays big-picture and never examines the systems creating their numbers. Lauren works the other layer. She maps how your accounting data actually moves, finds the flaws in the ERP and the daily process, prioritizes the fixes against your real budget and capital, then implements hands-on beside your team. They do the work. They keep the system. They no longer need her to run it.</div></div>
+
+  <div class="section-label">Messaging Pillars</div>
+  <div class="card reveal"><div class="card__title">Pillar 1 · "The numbers are only as good as the systems creating them."</div><div class="card__body"><strong>Why it matters:</strong> Their CPA hands back financials but never touches the GL buckets, workflows, or ERP that produce them.<br><strong>Proof:</strong> She bases every engagement on understanding how the data moves before recommending a single change.<br><strong>In her words:</strong> "I want to look at what is actually creating those numbers… the systems and processes that are creating it."</div></div>
+  <div class="card reveal"><div class="card__title">Pillar 2 · "A fix that doesn't fit your budget, your people, and your ERP isn't a fix."</div><div class="card__body"><strong>Why it matters:</strong> Quick fixes ignore the company's real constraints and fall apart.<br><strong>Proof:</strong> She maps cost and time for each change, weighs it against the financials, then prioritizes with the owner before any work begins.<br><strong>In her words:</strong> "I am not a quick fix… I try to understand the players, the employees, and the departments involved."</div></div>
+  <div class="card reveal"><div class="card__title">Pillar 3 · "I don't tell you what to do. I help you see it."</div><div class="card__body"><strong>Why it matters:</strong> People protect the way they've always worked; being shown builds ownership where being told triggers resistance.<br><strong>Proof:</strong> She lets the team propose first, then walks them through the outcome of each path until they choose.<br><strong>In her words:</strong> "If you do it this way, this happens; but if you do it this way, this is what happens."</div></div>
+  <div class="card reveal"><div class="card__title">Pillar 4 · "The goal is that you don't need me anymore."</div><div class="card__body"><strong>Why it matters:</strong> The client's fear is dependence on yet another outside expert; her promise is the opposite.<br><strong>Proof:</strong> She manages the work but the employees do it, so the finished system is theirs to maintain.<br><strong>In her words:</strong> "I build things that they are able to do and maintain every day."</div></div>
+
+  <div class="section-label">Top 5 Problems & Solutions</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">Problem 1</div><div class="card__body">"The systems creating the financials are broken, and nobody looks under the hood."<br><br><strong>Solution:</strong> Map how the data moves and find the flaws, in the ERP or in how it's worked.<br><strong>Different:</strong> She works the detail layer, not the big picture.<br><strong>Result:</strong> Numbers the owner receives faster and trusts.</div></div>
+    <div class="card"><div class="card__label">Problem 2</div><div class="card__body">"The CPA firm stays high-level and never examines the detail."<br><br><strong>Solution:</strong> Go into the actual transactions and processes the CPA never reaches.<br><strong>Different:</strong> Project-based and hands-on inside the company.<br><strong>Result:</strong> The detail finally gets owned by someone who understands it.</div></div>
+    <div class="card"><div class="card__label">Problem 3</div><div class="card__body">"We've always done it this way."<br><br><strong>Solution:</strong> Walk the team through each method and its outcome so they choose the better one.<br><strong>Different:</strong> Coaching, not correcting — she changes the mindset.<br><strong>Result:</strong> Habit gives way to understanding and direction.</div></div>
+    <div class="card"><div class="card__label">Problem 4</div><div class="card__body">"The owner knows change is needed but the team can't drive it."<br><br><strong>Solution:</strong> She guides and manages the change while the employees do the work.<br><strong>Different:</strong> She bridges owner recognition and team capacity.<br><strong>Result:</strong> Change actually happens instead of staying a known problem.</div></div>
+    <div class="card"><div class="card__label">Problem 5</div><div class="card__body">"Tight budget, limited resources, no clear priorities."<br><br><strong>Solution:</strong> Cost and time each change against the financials, then prioritize together.<br><strong>Different:</strong> A holistic view of budget, people, and ERP first.<br><strong>Result:</strong> Resources go to what matters most, in the right order.</div></div>
+  </div>
+
+  <div class="section-label">Emotional Landscape</div>
+  <div class="twocol reveal">
+    <div class="list-card"><h4>What drives them to act</h4><ul>
+      <li><strong>Identity:</strong> "I want to be someone who understands the process, not just keeps it running."</li>
+      <li><strong>Achievement:</strong> "I want to finally fix what I've always known was off."</li>
+      <li><strong>Relief:</strong> "I want to stop guessing whether the numbers are right."</li>
+      <li><strong>Connection:</strong> "I want to feel like I have direction and can predict my day."</li>
+    </ul></div>
+    <div class="list-card"><h4>What blocks them</h4><ul>
+      <li><strong>Fear:</strong> Being told their long-held methods are wrong → bruised ego.</li>
+      <li><strong>Resource:</strong> Tight budget and time → fear it costs more than it returns.</li>
+      <li><strong>Belief:</strong> "This is how we've always done it" → change feels unsafe.</li>
+      <li><strong>Timing:</strong> The books still come out, so it never feels urgent.</li>
+    </ul></div>
+  </div>
+  <div class="card card--accent reveal"><div class="card__label">The Bridge</div><div class="card__body">Lauren walks beside the team through the hard middle of change, lets them earn the win themselves, and leaves them with a system that proves the discomfort was worth it.</div></div>
+
+  <div class="section-label">Brand Voice Guidelines</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">Voice Attributes</div><div class="card__body"><strong>Seasoned</strong> — speaks from two decades, not theory.<br><strong>Grounded</strong> — practical, detail-first, no hype.<br><strong>Guiding</strong> — leads people to their own conclusion.<br><strong>Structured</strong> — brings order and sequence.<br><strong>Reassuring</strong> — names that change is hard.</div></div>
+    <div class="card"><div class="card__label">Words to use / avoid</div><div class="card__body"><strong>Use:</strong> under the hood · systems and processes · the details · GL buckets · holistic · guide · coach · walk you through · the system is yours · not a quick fix<br><br><strong>Avoid:</strong> disrupt · revolutionary · 10x · hack · effortless · turnkey · game-changer · seamless solution</div></div>
+  </div>
+</section>
+
+<!-- ══════ TAB 3: RULE OF 1 ══════ -->
+<section id="rule1" class="tab-panel" hidden>
+  <div class="panel-head">
+    <div class="panel-label">Document 03</div>
+    <h2 class="panel-title">Rule of 1</h2>
+  </div>
+
+  <div class="section-label">The One Focus</div>
+  <div class="focus-grid reveal">
+    <div class="focus-cell"><div class="focus-cell__k">One Avatar</div><div class="focus-cell__v">The small-business bookkeeper who has kept the books running the only way she was ever shown.</div></div>
+    <div class="focus-cell"><div class="focus-cell__k">One Problem</div><div class="focus-cell__v">The systems creating the numbers are broken and undocumented, and nobody — not even the CPA firm — will go under the hood.</div></div>
+    <div class="focus-cell"><div class="focus-cell__k">One Solution</div><div class="focus-cell__v">Map the data flows → fix and prioritize against budget → implement beside the team until they own it.</div></div>
+    <div class="focus-cell"><div class="focus-cell__k">One Outcome</div><div class="focus-cell__v">Faster, trustworthy numbers and a team that runs the rebuilt system without her.</div></div>
+  </div>
+
+  <div class="section-label">One Avatar · The Bookkeeper Who Was Never Shown Better</div>
+  <div class="card reveal"><div class="card__body">It's month-end and she's closing the books the same way she's closed them for years. The reports go out, the owner takes them, and on the surface everything works. But she has a quiet feeling that some of this isn't right — she just doesn't know what "right" looks like, because no one ever taught her. The CPA firm signs off from a distance and never asks how any of it was built. She's tired of half-knowing.</div></div>
+  <div class="card reveal"><div class="card__label">The turning-point trigger</div><div class="card__body">The owner finally says out loud that the process has to change — but the CPA can't help at this level, and she can't see how to do it on her own.</div></div>
+  <div class="card card--accent reveal"><div class="card__label">Their internal monologue</div><div class="card__body"><em>"The numbers come out, so it's fine. But is it fine? I've always done it this way. I don't even know if this is the right way — I was never really shown. If I bring it up, it'll look like I've been doing it wrong all along. I just want to understand what I'm actually doing and feel like I have it under control."</em></div></div>
+
+  <div class="section-label">One Problem · The Villain</div>
+  <div class="grid-3 reveal">
+    <div class="card"><div class="card__label">External</div><div class="card__body">Broken or undocumented ERP systems produce slow numbers and tangled communication between people and departments.</div></div>
+    <div class="card"><div class="card__label">Internal</div><div class="card__body">She half-knows it's off, fears being exposed for "doing it wrong," and has no direction or predictability in her day.</div></div>
+    <div class="card"><div class="card__label">Philosophical</div><div class="card__body">A bookkeeper shouldn't have to guess whether her own numbers are right just because no one ever showed her the system underneath them.</div></div>
+  </div>
+  <div class="banner reveal"><div class="banner__label">The Villain Statement</div><div class="banner__text">The real problem is the broken, undocumented system no one will examine — it shows up as slow and shaky numbers, makes her feel like she's quietly doing it wrong, and represents the unfair truth that she was handed a process and never shown how it should actually work.</div></div>
+
+  <div class="section-label">One Solution · 3-Step Plan</div>
+  <div class="reveal">
+    <div class="step"><div class="step__num">1</div><div class="step__body"><div class="step__title">Go Under the Hood</div><div class="step__text">Learn the role from the inside — what the work is day to day, how data moves between people and departments, how it's filed — and find the flaws, whether in the ERP or in how the work is done.</div></div></div>
+    <div class="step"><div class="step__num">2</div><div class="step__body"><div class="step__title">Map and Prioritize</div><div class="step__text">Map what needs to change, cost the time and capital of each fix, weigh it against the company's financials, and decide priorities with the owner and team.</div></div></div>
+    <div class="step"><div class="step__num">3</div><div class="step__body"><div class="step__title">Implement and Hand Over</div><div class="step__text">Manage the rebuild hands-on, beside the employees who do the work, troubleshooting as they go — then step back and leave them owning a system they can run and maintain.</div></div></div>
+  </div>
+
+  <div class="section-label">One Outcome</div>
+  <div class="grid-3 reveal">
+    <div class="card"><div class="card__label">Tangible</div><div class="card__body">Quicker, faster, more efficient work; cleaner communication; financials the owner receives sooner.</div></div>
+    <div class="card"><div class="card__label">Emotional</div><div class="card__body">Satisfaction at having done something hard, and confidence in the numbers being produced.</div></div>
+    <div class="card"><div class="card__label">Identity</div><div class="card__body">Someone who understands the process, has direction, can predict her day — and owns the system outright.</div></div>
+  </div>
+  <div class="banner reveal"><div class="banner__label">Outcome Statement</div><div class="banner__text">After working with Lauren, the bookkeeper will produce faster and more trustworthy numbers, feel confident and in control of her work, and see herself as someone who understands and owns the system rather than someone just keeping it running.</div></div>
+
+  <div class="section-label">The Deeper Emotional Foundation</div>
+  <div class="card card--accent reveal"><div class="card__body">Lauren has spent two decades in small business across four companies, co-founding two from scratch and working inside family businesses where everyone wears a lot of hats and the resources larger companies take for granted simply aren't there. That's where she learned to be resourceful, to move quickly, and to see a problem from a different angle. She's credible not because of credentials but because she has lived the exact constraints her clients live in.</div></div>
+
+  <div class="section-label">14 Hooks</div>
+  <div class="grid-2">
+    <div>
+      <div class="card__label" style="margin-bottom:12px">Positive · Paint the Win</div>
+      <div class="hooks reveal">
+        <div class="hook"><span class="hook__num">01</span><span class="hook__text">Imagine handing the owner numbers you actually trust — and knowing exactly how they were built.</span></div>
+        <div class="hook"><span class="hook__num">02</span><span class="hook__text">The day your books stop being something you maintain and start being something you understand.</span></div>
+        <div class="hook"><span class="hook__num">03</span><span class="hook__text">There's a version of month-end where you can predict your whole day. It's closer than you think.</span></div>
+        <div class="hook"><span class="hook__num">04</span><span class="hook__text">Your ERP can do far more than it's doing — once someone goes under the hood with you.</span></div>
+        <div class="hook"><span class="hook__num">05</span><span class="hook__text">The fastest closes I've seen didn't come from new software. They came from fixing the process underneath it.</span></div>
+        <div class="hook"><span class="hook__num">06</span><span class="hook__text">Twenty years taught me one thing: the team that owns the system never needs the consultant again.</span></div>
+        <div class="hook"><span class="hook__num">07</span><span class="hook__text">Picture the system still running smoothly long after the consultant has gone. That's the whole point.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card__label" style="margin-bottom:12px">Negative · Call Out the Pain</div>
+      <div class="hooks reveal">
+        <div class="hook"><span class="hook__num">01</span><span class="hook__text">Your CPA firm will never look under the hood. That's not their job — it's the gap.</span></div>
+        <div class="hook"><span class="hook__num">02</span><span class="hook__text">"We've always done it this way" is the most expensive sentence in small-business accounting.</span></div>
+        <div class="hook"><span class="hook__num">03</span><span class="hook__text">The books coming out on time doesn't mean the system works. It means the problem isn't loud yet.</span></div>
+        <div class="hook"><span class="hook__num">04</span><span class="hook__text">A quick fix that ignores your budget, your people, and your ERP isn't a fix. It's a delay.</span></div>
+        <div class="hook"><span class="hook__num">05</span><span class="hook__text">If you can't predict your own day at month-end, the process is running you.</span></div>
+        <div class="hook"><span class="hook__num">06</span><span class="hook__text">Most "accounting help" stays at the big-picture level. The devil was always in the details.</span></div>
+        <div class="hook"><span class="hook__num">07</span><span class="hook__text">You don't need another expert you'll depend on forever. You need a system that's actually yours.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">7-Part Brand Story</div>
+  <div class="reveal">
+    <div class="story-step"><div class="story-step__k">1 · A Character</div><div class="story-step__v">She's the bookkeeper at a growing small business, closing the month the way she always has. The reports go out, the owner takes them, and from the outside it all works. But she's done it this way for years without ever being shown what "right" looks like, and the quiet feeling that something's off never quite goes away.</div></div>
+    <div class="story-step"><div class="story-step__k">2 · Has a Problem</div><div class="story-step__v">The systems and processes creating her numbers are broken or undocumented — flaws in the ERP and in habits no one questioned. The CPA firm signs off from a distance and never examines any of it. She half-knows it's wrong, fears being exposed, and has no real direction in her work.</div></div>
+    <div class="story-step"><div class="story-step__k">3 · Meets a Guide</div><div class="story-step__v">Lauren understands this exact feeling, because she has spent two decades inside small businesses where the resources were thin and the processes were inherited. She has worked for four companies, co-founded two from scratch, and rebuilt the kind of broken systems this bookkeeper is living with — from doing it, not from theory.</div></div>
+    <div class="story-step"><div class="story-step__k">4 · Who Gives Them a Plan</div><div class="story-step__v">First she goes under the hood and learns how the data actually moves and where it breaks. Then she maps the fixes, costs them against the real budget, and prioritizes with the owner. Then she implements beside the team — managing the work while they do it — and stays until the system is theirs.</div></div>
+    <div class="story-step"><div class="story-step__k">5 · And Calls Them to Action</div><div class="story-step__v"><strong>Direct:</strong> Bring Lauren in to assess your accounting systems and rebuild what's slowing you down.<br><strong>Transitional:</strong> Start with a look under the hood — a review of how your numbers are actually produced. <span class="needs">(Specific offer and entry point to be defined.)</span></div></div>
+    <div class="story-step"><div class="story-step__k">6 · That Helps Them Avoid Failure</div><div class="story-step__v">Leave it alone and the books keep "working" while the process quietly rots — slower closes, tangled communication, an owner who can't fully trust the output, and a bookkeeper who never stops half-knowing it's wrong. The longer it runs on "we've always done it this way," the more expensive the eventual untangling becomes.</div></div>
+    <div class="story-step"><div class="story-step__k">7 · And Ends in Success</div><div class="story-step__v">She recently worked with a bookkeeper whose ERP processes were badly broken and who, with no real training, believed he was doing things correctly. The middle was hard — a lot of work had to be dismantled and relearned, and his ego took a hit. But he came around. Today he understands what good looks like, has clear direction, and works to schedules that let him predict his day. The work is functionally better — and the system is his to keep.</div></div>
+  </div>
+
+  <div class="section-label">Why / Who / How</div>
+  <div class="grid-3 reveal">
+    <div class="card card--accent"><div class="card__label">Why</div><div class="card__body">We exist because broken, unexamined accounting systems exist, and the bookkeeper deserves to understand and trust the numbers she produces.</div></div>
+    <div class="card card--accent"><div class="card__label">Who</div><div class="card__body">The small-business bookkeeper, and the owner above her, who know the process has to change and don't know where to start.</div></div>
+    <div class="card card--accent"><div class="card__label">How</div><div class="card__body">Unlike a CPA firm that stays big-picture, we go under the hood of the ERP and the process and coach the team — because the people who do the work are the only ones who can own the system.</div></div>
+  </div>
+</section>
+
+<!-- ══════ TAB 4: POSITIONING ══════ -->
+<section id="positioning" class="tab-panel" hidden>
+  <div class="panel-head">
+    <div class="panel-label">Document 04</div>
+    <h2 class="panel-title">Brand Positioning</h2>
+  </div>
+
+  <div class="section-label">The Core Positioning Territory</div>
+  <div class="banner reveal"><div class="banner__text">Lauren Tesar is the accounting-systems rebuilder for $1M–$10M businesses whose books work but shouldn't — she fixes the processes producing the numbers and leaves the team owning the system.</div></div>
+
+  <div class="section-label">Category Definition</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">You are not</div><div class="card__body">A CPA firm · a bookkeeper-for-hire · a one-and-done software implementer.</div></div>
+    <div class="card card--accent"><div class="card__label">You operate as</div><div class="card__body">A small-business accounting-systems rebuilder who works the detail layer and transfers ownership to the team.</div></div>
+  </div>
+  <div class="card reveal"><div class="card__body"><strong>Shifts the category from</strong> "outsourced accounting help" <strong>to</strong> "a guided rebuild of the systems and processes producing your numbers — built to be owned by your own people."</div></div>
+
+  <div class="section-label">Competitive Landscape</div>
+  <table class="reveal">
+    <tr><th>Who else is in this space</th><td>CPA firms (the default), in-house long-tenured staff, and increasingly outsourced accounting and AI-assisted tools</td></tr>
+    <tr><th>What they offer</th><td>Big-picture financials and compliance from outside; or moving the function elsewhere; or automating parts of the workflow. None sit inside and rebuild the systems creating the numbers</td></tr>
+    <tr><th>The gap they leave open</th><td>Nobody goes under the hood — GL buckets, workflows, ERP — to fix what produces slow or shaky numbers, then coaches the existing team to own the rebuilt system</td></tr>
+  </table>
+
+  <div class="section-label">Strategic Anchors</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">Frame of Reference</div><div class="card__body">Small-business accounting and operations rebuild (project-based).</div></div>
+    <div class="card card--accent"><div class="card__label">Point of Difference</div><div class="card__body">Works the layer the CPA firm skips — the systems behind the numbers — holistically against budget, people, and ERP. Coaches rather than dictates, and leaves the system in the team's hands.</div></div>
+    <div class="card"><div class="card__label">Point of Parity</div><div class="card__body">Genuine accounting and ERP competence; understanding of how financials are produced; reliability and discretion inside a small business.</div></div>
+    <div class="card"><div class="card__label">Strategic Sacrifice</div><div class="card__body">Not for companies wanting a quick fix, a hands-off outsource, or someone to permanently run the function. The handover is the point.</div></div>
+  </div>
+
+  <div class="section-label">Formal Positioning Statement</div>
+  <div class="card card--accent reveal"><div class="card__body" style="font-size:16px;line-height:1.9">For bookkeepers, accountants, and owners inside $1M–$10M businesses who know their accounting systems need to change and don't know where to start, <strong>Lauren Tesar</strong> is the accounting-systems rebuilder that goes under the hood of the ERP and the process and coaches the team to own the fix — unlike a CPA firm that stays big-picture and never examines what's creating the numbers — because she has spent two decades rebuilding exactly these systems inside resource-tight small businesses.</div></div>
+
+  <div class="section-label">Brand Architecture</div>
+  <div class="grid-2 reveal">
+    <div class="card"><div class="card__label">Brand Promise</div><div class="card__body">Lauren Tesar promises small-business teams will produce faster, trustworthy numbers and own the system that creates them.</div></div>
+    <div class="card"><div class="card__label">Brand Essence</div><div class="card__body" style="font-family:var(--font-display);font-size:24px;color:var(--primary-light)">Systems, owned.</div></div>
+    <div class="card" style="grid-column:1/-1"><div class="card__label">Brand Archetype · The Sage as Mentor (Guide)</div><div class="card__body"><strong>Why:</strong> Her whole method is leading people to see the better way themselves, then stepping back. She doesn't dominate the work; she endures alongside it and leaves the team stronger.<br><strong>How it shows up:</strong> She lets the team propose a solution first, then walks them through the outcomes of each path; and she manages the rebuild while the employees do the work, so the knowledge stays with them.</div></div>
+  </div>
+
+  <div class="section-label">Tagline Options</div>
+  <div class="reveal" style="margin-bottom:8px">
+    <div class="card__label" style="margin-bottom:10px">Category-owning</div>
+    <span class="tagword">Under the hood of your numbers.</span>
+    <span class="tagword">The systems behind the financials.</span>
+    <div class="card__label" style="margin:18px 0 10px">Differentiation-first</div>
+    <span class="tagword">The layer your CPA doesn't reach.</span>
+    <span class="tagword">Not a quick fix. A system you keep.</span>
+    <div class="card__label" style="margin:18px 0 10px">Transformation-focused</div>
+    <span class="tagword tagword--rec">Numbers you trust. Systems you own. ★</span>
+    <span class="tagword">Built to run without me.</span>
+    <span class="tagword">From "we've always done it this way" to "now I understand it."</span>
+  </div>
+  <div class="card reveal"><div class="card__label">Recommended</div><div class="card__body"><strong>"Numbers you trust. Systems you own."</strong> — It names both outcomes that matter most to the avatar (trustworthy numbers for the owner, ownership for the team) and quietly states the handover that sets her apart.</div></div>
+
+  <div class="section-label">Strategic Do's and Don'ts</div>
+  <div class="twocol reveal">
+    <div class="list-card"><h4>Do</h4><ol>
+      <li>Lead every conversation with the detail layer — the systems creating the numbers.</li>
+      <li>Name the CPA-firm gap plainly; it defines what she does.</li>
+      <li>Make the handover the headline, not a footnote.</li>
+      <li>Use real small-business language and two-decade pattern recognition as proof.</li>
+      <li>Speak to both the bookkeeper (daily pain) and the owner (trust in the numbers).</li>
+    </ol></div>
+    <div class="list-card"><h4>Don't</h4><ol>
+      <li>Position as "outsourced accounting" — wrong category.</li>
+      <li>Promise speed or ease; her edge is depth.</li>
+      <li>Chase enterprise clients or anyone wanting a permanent outside operator.</li>
+      <li>Use disruptive or hype vocabulary.</li>
+      <li>Frame the team as the problem — she coaches them as future owners.</li>
+    </ol></div>
+  </div>
+
+  <div class="section-label">The Strategic Enemy</div>
+  <div class="banner reveal"><div class="banner__text">Lauren's true opponent is the belief that a CPA firm can fix what's under the hood — not a rival consultant, but the assumption that big-picture financials and real process repair are the same thing.</div></div>
+  <div class="card reveal"><div class="card__body">This is the misconception that keeps her ideal clients stuck: they hand the problem to the one party structurally unequipped to solve it, and the detail never gets touched.</div></div>
+
+  <div class="section-label">Positioning Narrative</div>
+  <div class="card card--accent reveal"><div class="card__body">Lauren Tesar exists because small businesses default to CPA firms that stay big-picture and never examine the systems creating their numbers. She believes the numbers are only as good as the processes behind them, and that the people doing the work are the only ones who can truly own the fix. Unlike the high-level review most accounting help provides, she goes under the hood of the ERP and the process, prioritizes every change against the company's real budget, and coaches the team through the rebuild. This makes her the accounting-systems rebuilder for $1M–$10M businesses who know they need to change and don't know where to start. Proven through a recent rebuild where a self-taught bookkeeper with badly broken ERP processes ended up with clean direction, a predictable day, and a system he now owns.</div></div>
+</section>
+
+<!-- ══════ TAB 5: BUSINESS INBOX ══════ -->
+<section id="inbox" class="tab-panel" hidden>
+  <div class="panel-head">
+    <div class="panel-label">Document 05</div>
+    <h2 class="panel-title">Business Inbox</h2>
+    <p style="color:var(--text-muted);font-size:13px;margin-top:10px">Factual business data only — strategy lives in the other four documents.</p>
+  </div>
+
+  <div class="section-label">Business Foundation</div>
+  <table class="reveal">
+    <tr><th>Business / Brand</th><td>Level Up Success</td></tr>
+    <tr><th>What they do</th><td>Reviews the accounting and operations systems, processes, and data inside small-to-mid businesses; identifies flaws in the ERP and process, maps the changes, and implements hands-on alongside the company's own staff</td></tr>
+    <tr><th>Stage</th><td>Pre-launch as a consultancy. Currently operating as an employee; repositioning toward consulting and building digital products first</td></tr>
+    <tr><th>Location / markets</th><td><span class="needs">Not stated in answers</span></td></tr>
+    <tr><th>Revenue streams</th><td>None active yet. Planned: digital products sold to businesses, then consulting offers</td></tr>
+  </table>
+
+  <div class="section-label">Offer Inventory</div>
+  <div class="card reveal"><div class="card__title">Accounting-Systems Rebuild</div><div class="card__body"><em>Engagement model — described, not yet packaged.</em><br><strong>What it is:</strong> A guided, project-based rebuild of the accounting function — assessment, mapping, prioritization, hands-on implementation.<br><strong>Who it's for:</strong> Bookkeepers, accountants, and owners inside $1M–$10M businesses.<br><strong>Delivers:</strong> Faster work, cleaner communication, financials the owner trusts, a system the team owns.<br><strong>How it works:</strong> She manages the work and coaches; the employees do the work and keep the system.<br><strong>Scope:</strong> Project-based, set by budget, capital, and priorities.<br><strong>Price:</strong> <span class="needs">No pricing exists yet</span><br><strong>Status:</strong> In development.</div></div>
+  <div class="card reveal"><div class="card__title">Digital Products</div><div class="card__body"><em>Concept.</em><br><strong>What it is:</strong> Digital products built around her brand, intended to be created with help from AI tools.<br><strong>Who it's for:</strong> Businesses.<br><strong>Delivers:</strong> <span class="needs">Product concept not yet defined</span><br><strong>Status:</strong> Idea stage.</div></div>
+  <div class="card card--accent reveal"><div class="card__label">Offer Flow</div><div class="card__body">Digital products (entry) → Accounting-systems rebuild (core) → Ongoing relationship, if wanted. <span class="needs">Entry offer and price not yet defined.</span></div></div>
+
+  <div class="section-label">How Delivery Works</div>
+  <div class="reveal">
+    <div class="step"><div class="step__num">1</div><div class="step__body"><div class="step__title">Understand the role and the data</div><div class="step__text">Learn the daily work, how information moves between people and departments, and how it's filed and managed.</div></div></div>
+    <div class="step"><div class="step__num">2</div><div class="step__body"><div class="step__title">Find the flaws</div><div class="step__text">Identify where the system breaks — in the ERP itself or in how the employee works it.</div></div></div>
+    <div class="step"><div class="step__num">3</div><div class="step__body"><div class="step__title">Map the changes</div><div class="step__text">Sort quick fixes (filing, information flow) from complex ones (workflows, ERP changes) and large cost-analysis projects.</div></div></div>
+    <div class="step"><div class="step__num">4</div><div class="step__body"><div class="step__title">Cost and prioritize</div><div class="step__text">Estimate time and capital per change, weigh against the financials, and decide priorities with the owner.</div></div></div>
+    <div class="step"><div class="step__num">5</div><div class="step__body"><div class="step__title">Implement hands-on</div><div class="step__text">Manage the work and expectations and work beside the affected employees, troubleshooting as they go. The employees do the work.</div></div></div>
+    <div class="step"><div class="step__num">6</div><div class="step__body"><div class="step__title">Hand over</div><div class="step__text">Once the team understands and uses the new system, step back — leaving them able to run and maintain it.</div></div></div>
+  </div>
+
+  <div class="section-label">Proof & Credibility</div>
+  <div class="card reveal"><div class="card__label">Story 1 · The self-taught bookkeeper</div><div class="card__body"><strong>Before:</strong> A bookkeeper with no formal bookkeeping education was running broken or misconfigured ERP systems, believing the work was correct.<br><strong>What was done:</strong> Coached him on correct methods, dismantled and rebuilt much of the existing work, put schedules around his workflow.<br><strong>After:</strong> He understands what good looks like, has clear process and direction, can predict his day, produces functionally better work — and came to enjoy it more.<br><strong>Timeline:</strong> <span class="needs">Not stated</span> · <strong>Quote:</strong> <span class="needs">None captured</span></div></div>
+  <table class="reveal">
+    <tr><th>Time doing this work</th><td>Roughly two decades</td></tr>
+    <tr><th>Companies</th><td>Worked for four; co-founded two from scratch; current and prior experience inside family businesses</td></tr>
+    <tr><th>Teams helped</th><td>Multiple bookkeepers, employees, and departments (specific count not stated)</td></tr>
+    <tr><th>Credentials</th><td>No formal credentials for this work; credibility is experience-based</td></tr>
+    <tr><th>Media / recognition</th><td><span class="needs">None mentioned</span></td></tr>
+  </table>
+
+  <div class="section-label">Visual Brand Identity</div>
+  <div class="swatches reveal">
+    <div class="swatch"><div class="swatch__chip" style="background:#8AB8CE"></div><div class="swatch__name">Light Azure</div><div class="swatch__hex">#8AB8CE</div></div>
+    <div class="swatch"><div class="swatch__chip" style="background:#457390"></div><div class="swatch__name">Azure · signature</div><div class="swatch__hex">#457390</div></div>
+    <div class="swatch"><div class="swatch__chip" style="background:#618087"></div><div class="swatch__name">Gray Azure</div><div class="swatch__hex">#618087</div></div>
+    <div class="swatch"><div class="swatch__chip" style="background:#223D4C"></div><div class="swatch__name">Dark Azure</div><div class="swatch__hex">#223D4C</div></div>
+    <div class="swatch"><div class="swatch__chip" style="background:#324B96"></div><div class="swatch__name">Blue</div><div class="swatch__hex">#324B96</div></div>
+  </div>
+  <table class="reveal">
+    <tr><th>Typography</th><td><span class="needs">Fonts not specified — defaults used here (Playfair Display headings, Poppins body)</span></td></tr>
+    <tr><th>Aesthetic (her words)</th><td>Seasoned, smart, resourceful. Should create trust, guidance, and structure</td></tr>
+    <tr><th>Current assets</th><td>A defined color palette. No logo, website, or social presence specified yet</td></tr>
+  </table>
+
+  <div class="section-label">Online Presence</div>
+  <table class="reveal">
+    <tr><th>Website</th><td>None yet (planned after digital products)</td></tr>
+    <tr><th>LinkedIn</th><td><span class="needs">Current status not captured in this intake</span></td></tr>
+    <tr><th>Other platforms</th><td><span class="needs">None specified</span></td></tr>
+    <tr><th>Content activity</th><td><span class="needs">Not stated</span></td></tr>
+  </table>
+
+  <div class="section-label">Revenue & Goals</div>
+  <table class="reveal">
+    <tr><th>Revenue target</th><td><span class="needs">Not stated</span></td></tr>
+    <tr><th>Average offer price</th><td><span class="needs">No pricing yet</span></td></tr>
+    <tr><th>Primary goal</th><td>Create digital products around the brand, then move into consulting and selling to businesses</td></tr>
+    <tr><th>Timeline</th><td>Digital products are the next 3–6 month priority, ahead of website and promotion</td></tr>
+  </table>
+
+  <div class="section-label">Communication Guidelines</div>
+  <table class="reveal">
+    <tr><th>Content tone</th><td>Seasoned, grounded, structured; teaches the detail without hype</td></tr>
+    <tr><th>Sales tone</th><td>Consultative and holistic — understand budget, people, and ERP before proposing anything</td></tr>
+    <tr><th>Onboarding tone</th><td>Patient and hands-on; sets the expectation that the team will do the work and own the result</td></tr>
+    <tr><th>Use</th><td>under the hood · systems and processes · the details · GL buckets · holistic · guide · coach · walk you through · the system is yours · not a quick fix</td></tr>
+    <tr><th>Avoid</th><td>disrupt · revolutionary · 10x · hack · effortless · turnkey · game-changer · seamless solution</td></tr>
+    <tr><th>Hard limits</th><td>Doesn't tell clients what to do — guides them to see it. No quick fixes. No positioning for permanent dependence</td></tr>
+  </table>
+
+  <div class="section-label">LinkedIn & Content Priorities</div>
+  <table class="reveal">
+    <tr><th>Goal</th><td><span class="needs">Specific LinkedIn goal not captured in this intake</span></td></tr>
+    <tr><th>Content themes</th><td>Why broken processes survive; what CPA firms don't do; the cost of "we've always done it this way"; rebuilding a process so the team owns it; AI in accounting workflows</td></tr>
+    <tr><th>Formats</th><td>Digital products (planned); others not specified</td></tr>
+    <tr><th>Posting status</th><td><span class="needs">Not stated</span></td></tr>
+    <tr><th>Upcoming</th><td>Digital products built with AI tools, sold to businesses (concept stage)</td></tr>
+  </table>
+</section>
+
+</div>
+
+<footer>
+  <div>
+    <span class="footer__brand">Purely Personal</span>
+    <span class="footer__by">by Daniel Paul</span>
+  </div>
+  <span class="footer__meta">Business Authority Foundation · June 15, 2026</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('tab--active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
+      tab.classList.add('tab--active');
+      document.getElementById(tab.dataset.tab).hidden = false;
+      window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 1, behavior: 'instant' });
+      requestAnimationFrame(initReveal);
+    });
+  });
+
+  function initReveal() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+  }
+  initReveal();
+</script>
+
+</body>
+</html>

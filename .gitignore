@@ -1,0 +1,12 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temp files
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# Memory directory (session-specific, not for version control)
+memory/

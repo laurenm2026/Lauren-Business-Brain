@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Weekly Prospects · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:10px;}
+  .row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;}
+  .t-red{background:#fdecec;color:var(--bad);} .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);} .t-grn{background:#e7f6ee;color:var(--good);} .t-blue{background:#e6f0fc;color:#1E6FE0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);letter-spacing:.04em;text-transform:uppercase;font-weight:700;}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  .pcard{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .pcard .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .pcard .nm{font-weight:700;font-size:15px;color:var(--ink);}
+  .pcard .rl{font-size:12px;color:var(--gray-text);margin-top:2px;}
+  .pcard .sig{font-size:13px;color:var(--gray-text);margin-bottom:10px;line-height:1.5;}
+  .score-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .score-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);background:var(--gray-light);color:var(--gray-text);}
+  .seq-block{background:var(--gray-light);border-radius:10px;padding:14px 16px;margin-top:10px;}
+  .seq-block .seq-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);margin-bottom:8px;}
+  .msg{padding:8px 0;font-size:13px;line-height:1.65;border-bottom:1px solid rgba(0,0,0,.06);color:var(--ink);}
+  .msg:last-child{border-bottom:none;}
+  .msg-num{font-weight:800;color:var(--primary);margin-right:6px;font-size:12px;}
+  .msg-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-text);margin-left:6px;}
+  .flag-card{background:#fff8e6;border:1px solid #f5d78a;border-radius:var(--r-md);padding:14px 18px;margin-bottom:14px;font-size:14px;color:#7a5c00;}
+  .flag-card b{color:var(--ink);}
+  .hint{font-size:13px;color:var(--gray-text);background:var(--gray-light);border-radius:10px;padding:12px 14px;line-height:1.6;margin-top:10px;}
+  .draft-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);background:#fdf1de;padding:3px 10px;border-radius:var(--pill);display:inline-block;margin-bottom:14px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CRO · Weekly prospect pack</div>
+    <h1>4 matched. 2 hot.</h1>
+    <div class="d">Sourced from ICP · manufacturing, construction, distribution · DMs drafted, nothing sent</div>
+  </div>
+
+  <span class="draft-label">All DMs are drafts. You read, you approve, you send. Nothing goes out automatically.</span>
+
+  <div class="grid3">
+    <div class="stat"><div class="l">Qualified</div><div class="n"><span class="count" data-to="4">0</span></div></div>
+    <div class="stat"><div class="l">Hot</div><div class="n"><span class="count" data-to="2">0</span></div></div>
+    <div class="stat"><div class="l">DMs drafted</div><div class="n"><span class="count" data-to="4">0</span></div></div>
+  </div>
+
+  <div class="flag-card">
+    <b>Search note.</b> Two LinkedIn searches ran across manufacturing, construction, and distribution with the "recently posted" filter active. 17 profiles returned; 4 cleared the ICP threshold (score 5 or above). 1 was disqualified (recruiting industry, score 4). The search query was broad — a tighter run targeting specific company sizes with ERP/accounting signals in bio text will pull a stronger pool next week. Recommended next search terms: "Owner" or "President" with keywords like "growing," "scaling," "operations" in bios, filtered by industry codes for construction (48), wholesale distribution (53), and fabricated metals (56).
+  </div>
+
+  <div class="sec">The prospects</div>
+
+  <!-- PROSPECT 1: ANDRES BETANCOURT - HOT -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Andres Betancourt</div>
+        <div class="rl">Company President · Frontline Fall Protection · Miami, FL</div>
+      </div>
+      <span class="tagi t-grn" style="margin-left:auto">hot</span>
+    </div>
+    <div class="score-row">
+      <span class="score-pill">Fit: 8/10</span>
+      <span class="score-pill">Driver</span>
+      <span class="score-pill">Creator · 3,580 connections</span>
+      <span class="score-pill">Manufacturing + Construction</span>
+    </div>
+    <div class="sig">Signal: Founder and President of 4 vertically integrated companies (Frontline Fall Protection, Saferite Solutions, Industrial Blower Depot, Fierce Safety Company). Multi-entity structure with manufacturing, distribution, and engineering services across one operator. Active LinkedIn content creator. Recently posted. 15 years in construction and industrial.</div>
+    <div class="sig"><b>Why this fits Lauren:</b> Four companies with shared operations and a single owner is exactly the accounting complexity that grows organically and silently. Intercompany transactions, multiple GL structures, one person making every financial decision. Classic engagement profile.</div>
+    <div class="sig"><b>Human hook:</b> "Running 4 companies at once with one set of books is brave."</div>
+    <div class="sig"><b>Opener:</b> Pattern Interrupt. He's a builder who gets pitched daily. Naming the specific multi-entity accounting problem cuts through immediately. No generic opener will land with this person.</div>
+    <div class="seq-block">
+      <div class="seq-label">5-message sequence · linkedin.com/in/andres-betancourt-a2849368</div>
+      <div class="msg"><span class="msg-num">1</span><span class="msg-tag">Connection · 300 chars max</span><br>Andres, love that you've built 4 vertically integrated companies in the safety space. Connecting to follow your growth.</div>
+      <div class="msg"><span class="msg-num">2</span><span class="msg-tag">Icebreaker · send after accepted · zero pitch · one question</span><br>Running Frontline, Saferite, Industrial Blower, and Fierce Safety all at once is no small thing. How do you keep the financial picture clear across all four entities?</div>
+      <div class="msg"><span class="msg-num">3</span><span class="msg-tag">Value-add · 2-3 days if no reply</span><br>Something I see often with multi-company operators: the accounting structure that worked for one company quietly breaks when the second and third come along. Not always obvious until close time. Is that something you've run into?</div>
+      <div class="msg"><span class="msg-num">4</span><span class="msg-tag">Pivot · 3-4 days if no reply · different angle</span><br>Different question. What does your month-end close look like across the four companies? Curious whether that's a solved problem or something you're still working around.</div>
+      <div class="msg"><span class="msg-num">5</span><span class="msg-tag">Clean exit · 5-7 days if no reply</span><br>I'll leave it here, Andres. If you ever want to talk through how the accounting function scales across multiple entities, I'm easy to find. Door's open.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 2: BILL ANDERSON - HOT -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Bill Anderson</div>
+        <div class="rl">President · Prairie Dog Boring Equipment, Inc. · Houston, TX</div>
+      </div>
+      <span class="tagi t-grn" style="margin-left:auto">hot</span>
+    </div>
+    <div class="score-row">
+      <span class="score-pill">Fit: 8/10</span>
+      <span class="score-pill">Driver</span>
+      <span class="score-pill">3,464 connections · active</span>
+      <span class="score-pill">Manufacturing · 18 years</span>
+    </div>
+    <div class="sig">Signal: 18 years as President of Prairie Dog Boring Equipment. Small manufacturer of horizontal underground boring machines. Grown from construction machinery rentals into worldwide distribution. Recently posted on LinkedIn. Long tenure = entrenched processes.</div>
+    <div class="sig"><b>Why this fits Lauren:</b> 18 years of organic growth means the accounting function grew the same way the machines did. One band-aid at a time. This is the clearest "we've always done it this way" profile in the pack.</div>
+    <div class="sig"><b>Human hook:</b> "18 years running Prairie Dog. The accounting probably grew up right alongside the machines."</div>
+    <div class="sig"><b>Opener:</b> Directness Play. Bill is a builder who has been at it for nearly two decades. A practical, direct observation will land better than a soft conversational approach.</div>
+    <div class="seq-block">
+      <div class="seq-label">5-message sequence · linkedin.com/in/bill-anderson-prairie-dog-boring</div>
+      <div class="msg"><span class="msg-num">1</span><span class="msg-tag">Connection · 300 chars max</span><br>Bill, 18 years building Prairie Dog from the ground up into a worldwide distributor is a serious accomplishment. Connecting to follow your work.</div>
+      <div class="msg"><span class="msg-num">2</span><span class="msg-tag">Icebreaker · send after accepted · zero pitch · one question</span><br>When a company grows that organically over 18 years, the accounting function usually grows the same way. One workaround at a time. Has that been your experience at Prairie Dog?</div>
+      <div class="msg"><span class="msg-num">3</span><span class="msg-tag">Value-add · 2-3 days if no reply</span><br>A pattern I see in manufacturers who've been at it that long: the close takes longer than it should and nobody's quite sure which step to fix first. The processes work, but they're slower and more fragile than the business needs. Does any of that resonate?</div>
+      <div class="msg"><span class="msg-num">4</span><span class="msg-tag">Pivot · 3-4 days if no reply · different angle</span><br>Quick different question. When you get your monthly financials at Prairie Dog, how long after close are you actually seeing the numbers?</div>
+      <div class="msg"><span class="msg-num">5</span><span class="msg-tag">Clean exit · 5-7 days if no reply</span><br>I'll wrap up here, Bill. If you're ever in a place where you want someone to go under the hood of the accounting function at Prairie Dog, not above it, happy to talk. Good luck out there.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 3: EDWARD RUSSNOW - WARM -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Edward Russnow</div>
+        <div class="rl">President · MAC Products Inc. & MAC-IMPulse LLC · Towaco, NJ</div>
+      </div>
+      <span class="tagi t-amb" style="margin-left:auto">warm</span>
+    </div>
+    <div class="score-row">
+      <span class="score-pill">Fit: 7/10</span>
+      <span class="score-pill">Analytical</span>
+      <span class="score-pill">2,823 connections</span>
+      <span class="score-pill">Manufacturing · 50+ years</span>
+    </div>
+    <div class="sig">Signal: President of MAC Products Inc. (50+ year manufacturer of electrical power transmission and mass transit components). Added MAC-IMPulse LLC as an affiliate in Feb 2023. ISO9001-2015 certified. Engineering background. Active LinkedIn poster.</div>
+    <div class="sig"><b>Why this fits Lauren:</b> 50 years of manufacturing history means the chart of accounts mirrors every operational decision ever made. The new affiliate (2023) likely created integration accounting complexity. Analytical personality type means he'll respond to precision, not pitch.</div>
+    <div class="sig"><b>Human hook:</b> "MAC has been at this for 50 years. That's a lot of history inside one chart of accounts."</div>
+    <div class="sig"><b>Opener:</b> Peer Opener. Edward has an engineering/analytical background and runs a serious operation. A grounded, peer-level observation about legacy manufacturing accounting will resonate. No fluff.</div>
+    <div class="seq-block">
+      <div class="seq-label">5-message sequence · linkedin.com/in/edwardrussnow</div>
+      <div class="msg"><span class="msg-num">1</span><span class="msg-tag">Connection · 300 chars max</span><br>Edward, really admire what MAC Products has built over 50 years in electrical manufacturing. Genuine craftsmanship in a space that's seen a lot of change. Connecting to follow your work.</div>
+      <div class="msg"><span class="msg-num">2</span><span class="msg-tag">Icebreaker · send after accepted · zero pitch · one question</span><br>50 years of MAC Products is a real legacy. When a company has been around that long, the accounting structure often has layers that started making sense in the 1980s and never quite got updated. Is that something MAC has navigated?</div>
+      <div class="msg"><span class="msg-num">3</span><span class="msg-tag">Value-add · 2-3 days if no reply</span><br>Something I see in long-established manufacturers: the chart of accounts grows to mirror every operational decision that was ever made. What's left is technically accurate but takes twice as long to interpret as it should. Have you found that at MAC?</div>
+      <div class="msg"><span class="msg-num">4</span><span class="msg-tag">Pivot · 3-4 days if no reply · different angle</span><br>Different angle. When MAC-IMPulse joined the portfolio in 2023, how did the accounting integration go? That's often where the complexity becomes visible quickly.</div>
+      <div class="msg"><span class="msg-num">5</span><span class="msg-tag">Clean exit · 5-7 days if no reply</span><br>I'll leave the door open, Edward. If you ever want to talk through what 50 years of operational history looks like inside a chart of accounts and how to make that work faster, I'd enjoy that conversation.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 4: DAVID LINDERMAN - FLAGGED 5/10 -->
+  <div class="flag-card" style="padding:10px 14px;margin-bottom:8px;">
+    <b>Flagged prospect below — Strategic Fit Score: 5/10.</b> Design industry is outside Lauren's primary ICP. Include or remove based on your call.
+  </div>
+  <div class="pcard" style="border:1px dashed var(--gray);">
+    <div class="ph">
+      <div>
+        <div class="nm">David Linderman</div>
+        <div class="rl">Design Partner / Founder · Core Design Group · Warrenville, IL</div>
+      </div>
+      <span class="tagi t-blue" style="margin-left:auto">new · flagged</span>
+    </div>
+    <div class="score-row">
+      <span class="score-pill">Fit: 5/10 — borderline</span>
+      <span class="score-pill">Expressive</span>
+      <span class="score-pill">1,104 connections</span>
+      <span class="score-pill">Design firm · 25 years</span>
+    </div>
+    <div class="sig">Signal: Founder of Core Design Group for 25 years. In his own bio, lists his roles as: "Sr. Designer. Accounting. HR. Banker. Landlord. Janitor." He is doing the accounting himself at a 25-year-old small business. That is an explicit pain signal, even if the industry is not Lauren's primary target.</div>
+    <div class="sig"><b>Why flagged:</b> Design/exhibit industry is not manufacturing, construction, or distribution. However, the accounting-pain signal in his own profile language is the most direct of any prospect in this pack. Your call on whether to pursue.</div>
+    <div class="sig"><b>Human hook:</b> "You listed Accounting right between Banker and Janitor. That tells me a lot about how the books get done."</div>
+    <div class="seq-block">
+      <div class="seq-label">5-message sequence · linkedin.com/in/david-linderman · only use if you decide to include</div>
+      <div class="msg"><span class="msg-num">1</span><span class="msg-tag">Connection · 300 chars max</span><br>David, 25 years of Core Design Group is impressive. Your bio listing Accounting right between Banker and Janitor made me laugh. Connecting to follow your work.</div>
+      <div class="msg"><span class="msg-num">2</span><span class="msg-tag">Icebreaker · send after accepted</span><br>Most small business founders handle the accounting the same way they handle the lightbulbs. Because someone has to. How long has accounting been in the hat collection at Core Design Group?</div>
+      <div class="msg"><span class="msg-num">3</span><span class="msg-tag">Value-add · 2-3 days if no reply</span><br>Small creative firms are interesting because the work is visual and precise but the back office is usually held together with habit. Not a criticism. I've seen it everywhere. Is the accounting side of Core keeping up with where the business is?</div>
+      <div class="msg"><span class="msg-num">4</span><span class="msg-tag">Pivot · 3-4 days if no reply</span><br>Quick question. When you close the books each month, how long does it take before you actually know where the business stands?</div>
+      <div class="msg"><span class="msg-num">5</span><span class="msg-tag">Clean exit · 5-7 days if no reply</span><br>I'll leave it here, David. If you ever want someone to look at the accounting side properly, not the design side, happy to talk. Good luck with the work.</div>
+    </div>
+  </div>
+
+  <div class="sec">Next week: sharpen the search</div>
+  <div class="card" style="border-left-color:#E4E3E0;">
+    <h4>Recommended search parameters for next run</h4>
+    <div class="row">Target titles<span style="font-size:13px;color:var(--gray-text);margin-left:auto">Owner, President — not CEO (too many startups returned)</span></div>
+    <div class="row">Industry filters<span style="font-size:13px;color:var(--gray-text);margin-left:auto">Construction (48), Wholesale (53), Fabricated Metals (56), Food Manufacturing (18)</span></div>
+    <div class="row">Headcount<span style="font-size:13px;color:var(--gray-text);margin-left:auto">B (11-50) only — C returned too-large operators</span></div>
+    <div class="row">Bio keywords<span style="font-size:13px;color:var(--gray-text);margin-left:auto">Add keyword filter: "growing" or "scaling" to surface active-growth businesses</span></div>
+    <div class="row">Tenure signal<span style="font-size:13px;color:var(--gray-text);margin-left:auto">Filter for 5+ years at current company — the longer the tenure, the more entrenched the process</span></div>
+  </div>
+
+  <div class="note">Open with <b>Andres Betancourt</b> first. Four companies, one operator, manufacturing and distribution complexity. The multi-entity accounting pain is the clearest signal in this pack. Bill Anderson is your second move. 18 years running one shop. The processes are there because nobody ever had time to fix them. Every DM here is a draft. You read it, you send it. Not before.</div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load',function(){
+    if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+    gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+    gsap.from('.pcard,.stat,.card,.note,.flag-card',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    gsap.utils.toArray('.count').forEach(function(el){
+      var to=+el.dataset.to,o={v:0};
+      gsap.to(o,{v:to,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:function(){el.textContent=Math.round(o.v);}});
+    });
+  });
+</script>
+</body>
+</html>
